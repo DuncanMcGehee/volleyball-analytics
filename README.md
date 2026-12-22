@@ -4,6 +4,51 @@ A Python program that downloads public volleyball box scores, turns every rally 
 
 I built it for my own team's season. I wanted to know whether hitting efficiency, serving, blocking, or avoiding errors matters most.
 
+## Results
+
+==============================================================================
+WHAT GOES WITH WINNING? Belmont Abbey (sets)
+==============================================================================
+99 sets analysed: 66 won, 33 lost.
+
+Where our points came from (average per set)
+------------------------------------------------------------------------------
+                   Kills         Aces    Block pts  Opp atk err  Opp srv err    Opp other
+Won sets            13.5          1.2          2.3          3.3          3.8          0.5
+Lost sets           10.8          1.0          1.5          2.1          4.7          0.3
+
+How strongly each measure goes with winning (correlation r, 95% interval)
+------------------------------------------------------------------------------
+measure                                         won   lost      r  interval
+Hitting % advantage (us - them)                0.22  -0.14  +0.69  [+0.62, +0.78]
+Serve points won % (we win when serving)       0.42   0.28  +0.58  [+0.47, +0.68]
+Side-out % (we win when receiving)             0.75   0.60  +0.55  [+0.43, +0.67]
+Our longest scoring run                        4.30   3.03  +0.44  [+0.32, +0.56]
+Aces advantage                                 0.65  -0.55  +0.41  [+0.24, +0.56]
+Our attack errors                              3.97   5.55  -0.35  [-0.52, -0.17]
+Block points advantage                         1.00  -0.33  +0.31  [+0.13, +0.48]
+Our total errors                               8.97  10.48  -0.23  [-0.42, -0.04]
+Our service errors                             4.67   4.55  +0.03  [-0.18, +0.24]
+
+Chart: left of the bar goes with losing, right of it goes with winning
+------------------------------------------------------------------------------
+Hitting % advantage (us - them)                          |##############
+Serve points won % (we win when serv                     |############
+Side-out % (we win when receiving)                       |###########
+Our longest scoring run                                  |#########
+Aces advantage                                           |########
+Our attack errors                                 #######|
+Block points advantage                                   |######
+Our total errors                                    #####|
+Our service errors                                       |#
+
+How to read this
+------------------------------------------------------------------------------
+- r runs from -1 to +1. Near 0 means little link to winning.
+- If the interval includes 0, the link could be chance.
+- Several measures overlap (hitting % and errors share the same attacks), so a strong
+  measure may be standing in for another. This shows association, not cause.
+
 ## How it works
 
 ```
@@ -54,10 +99,6 @@ python analysis.py --plots output
 ```
 
 Useful options: `--limit 3` downloads only three matches to test, `--reparse` rebuilds the CSVs from pages already downloaded, and `--team "Name"` analyses a different team (use the name exactly as the site shows it).
-
-## Results
-
-> Paste the output of `python analysis.py` here after running it on the full season, and add `output/correlations.png`.
 
 ## Design decisions
 
