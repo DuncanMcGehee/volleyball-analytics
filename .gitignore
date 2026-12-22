@@ -1,0 +1,6 @@
+# Downloaded pages and the CSVs built from them contain player names. Keep them out of Git.
+data/
+output/
+__pycache__/
+.venv/
+.pytest_cache/
