@@ -4,7 +4,6 @@ A Python program that downloads public volleyball box scores, turns every rally 
 
 I built it for my own team's season. I wanted to know whether hitting efficiency, serving, blocking, or avoiding errors matters most.
 
-## Results
 
 ## Results
 
@@ -23,8 +22,6 @@ Analysis of 99 sets from the 2026 season (66 won, 33 lost). Each measure is comp
 | Block points advantage | 1.00 | -0.33 | +0.31 | +0.13 to +0.48 |
 | Our total errors | 8.97 | 10.48 | -0.23 | -0.42 to -0.04 |
 | Our service errors | 4.67 | 4.55 | +0.03 | -0.18 to +0.24 |
-
-![Correlation of each measure with winning a set](docs/correlations.png)
 
 ### Where our points came from (average per set)
 
