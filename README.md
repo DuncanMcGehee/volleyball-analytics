@@ -6,48 +6,55 @@ I built it for my own team's season. I wanted to know whether hitting efficiency
 
 ## Results
 
-==============================================================================
-WHAT GOES WITH WINNING? Belmont Abbey (sets)
-==============================================================================
-99 sets analysed: 66 won, 33 lost.
+## Results
 
-Where our points came from (average per set)
-------------------------------------------------------------------------------
-                   Kills         Aces    Block pts  Opp atk err  Opp srv err    Opp other
-Won sets            13.5          1.2          2.3          3.3          3.8          0.5
-Lost sets           10.8          1.0          1.5          2.1          4.7          0.3
+Analysis of 99 sets from the 2026 season (66 won, 33 lost). Each measure is compared with whether we won the set. All numbers are from our team's point of view.
 
-How strongly each measure goes with winning (correlation r, 95% interval)
-------------------------------------------------------------------------------
-measure                                         won   lost      r  interval
-Hitting % advantage (us - them)                0.22  -0.14  +0.69  [+0.62, +0.78]
-Serve points won % (we win when serving)       0.42   0.28  +0.58  [+0.47, +0.68]
-Side-out % (we win when receiving)             0.75   0.60  +0.55  [+0.43, +0.67]
-Our longest scoring run                        4.30   3.03  +0.44  [+0.32, +0.56]
-Aces advantage                                 0.65  -0.55  +0.41  [+0.24, +0.56]
-Our attack errors                              3.97   5.55  -0.35  [-0.52, -0.17]
-Block points advantage                         1.00  -0.33  +0.31  [+0.13, +0.48]
-Our total errors                               8.97  10.48  -0.23  [-0.42, -0.04]
-Our service errors                             4.67   4.55  +0.03  [-0.18, +0.24]
+### What went with winning
 
-Chart: left of the bar goes with losing, right of it goes with winning
-------------------------------------------------------------------------------
-Hitting % advantage (us - them)                          |##############
-Serve points won % (we win when serv                     |############
-Side-out % (we win when receiving)                       |###########
-Our longest scoring run                                  |#########
-Aces advantage                                           |########
-Our attack errors                                 #######|
-Block points advantage                                   |######
-Our total errors                                    #####|
-Our service errors                                       |#
+| Measure | Won sets | Lost sets | r | 95% interval |
+| --- | --- | --- | --- | --- |
+| Hitting % advantage (us minus them) | 0.22 | -0.14 | **+0.69** | +0.62 to +0.78 |
+| Serve points won % | 0.42 | 0.28 | +0.58 | +0.47 to +0.68 |
+| Side-out % | 0.75 | 0.60 | +0.55 | +0.43 to +0.67 |
+| Our longest scoring run | 4.30 | 3.03 | +0.44 | +0.32 to +0.56 |
+| Aces advantage | 0.65 | -0.55 | +0.41 | +0.24 to +0.56 |
+| Our attack errors | 3.97 | 5.55 | -0.35 | -0.52 to -0.17 |
+| Block points advantage | 1.00 | -0.33 | +0.31 | +0.13 to +0.48 |
+| Our total errors | 8.97 | 10.48 | -0.23 | -0.42 to -0.04 |
+| Our service errors | 4.67 | 4.55 | +0.03 | -0.18 to +0.24 |
 
-How to read this
-------------------------------------------------------------------------------
-- r runs from -1 to +1. Near 0 means little link to winning.
-- If the interval includes 0, the link could be chance.
-- Several measures overlap (hitting % and errors share the same attacks), so a strong
-  measure may be standing in for another. This shows association, not cause.
+![Correlation of each measure with winning a set](docs/correlations.png)
+
+### Where our points came from (average per set)
+
+| | Kills | Aces | Block pts | Opp. attack errors | Opp. service errors | Opp. other |
+| --- | --- | --- | --- | --- | --- | --- |
+| Won sets | 13.5 | 1.2 | 2.3 | 3.3 | 3.8 | 0.5 |
+| Lost sets | 10.8 | 1.0 | 1.5 | 2.1 | 4.7 | 0.3 |
+
+### What stood out
+
+- **Hitting efficiency separated won sets from lost sets best.** In won sets we out-hit the opponent by 0.22 on average, and in lost sets we were behind by 0.14. It had the strongest link with winning (r = +0.69).
+- **Attack errors mattered more than service errors.** We made about 1.6 more attack errors per set in lost sets. Service errors were nearly identical in won and lost sets (4.67 and 4.55, r = +0.03), so in this sample serving errors did not separate winning from losing.
+- **Aces helped without a visible cost.** Our ace advantage was +0.65 in won sets and -0.55 in lost sets, while service errors stayed flat. That fits with serving aggressively, but this data can't prove it.
+- **Kills and block points** were higher in won sets (13.5 vs 10.8 kills, 2.3 vs 1.5 block points).
+
+### How to read these results
+
+- These show association, not cause. A team that is winning also tends to hit better, and the data can't say which came first.
+- Serve points won % and side-out % are rally win rates, so they overlap with the final score. They show where the sets were won, not what caused it.
+- The measures overlap (hitting % and attack errors come from the same attacks), so a strong measure may be standing in for another.
+- The intervals treat each set as independent, but sets within a match share an opponent and a day, so the true uncertainty is somewhat larger than shown. This is one team's season, so the results may not apply to other teams or seasons.
+
+<details>
+<summary>Full terminal output</summary>
+
+```text
+(paste the entire output of python analysis.py here)
+```
+
+</details>
 
 ## How it works
 
